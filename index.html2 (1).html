@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Hareem</title>
+<meta name="claude:search" content="An animated New Year greeting in Roman Urdu. The visitor taps through short wishes and questions while fireworks emojis float up, ending on a Happy New Year page.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#0b1440;color:#fff;font:500 1.15rem Quicksand,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:background .8s}
+main{padding:24px;max-width:28rem}
+#e{font-size:5rem;animation:beat 1.4s infinite}
+h1{font:700 2.5rem/1.3 'Dancing Script',cursive;color:#ffe08a}
+button{font:700 1.1rem Quicksand,sans-serif;background:#ffe08a;color:#10102a;border:0;border-radius:99px;padding:14px 26px;margin:8px}
+.w{display:inline-block;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+@keyframes beat{50%{transform:scale(1.15)}}
+.f{position:fixed;bottom:-2em;pointer-events:none;animation:up 6s linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(60deg)}}
+.big{font-size:3.6rem;animation:in .8s ease both,glow 1.5s 1s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 30px #ff5c8a;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){#e,.w{animation:none}.f{display:none}}
+</style>
+</head>
+<body>
+<main><div id="e"></div><h1 id="q"></h1><div id="o"></div></main>
+<script>
+var S=[
+['🎁','Hareem, aap ke liye naye saal ka aik chota sa tohfa hai.',['Kholiye']],
+['😊','Cutie, pehle bataiye, 2026 aap ka kaisa guzra?',['Bohat acha','Theek tha']],
+['🌟','Sweetheart, dua hai 2027 aap ke liye dher saari khushiyan laaye.',['Ameen']],
+['🌸','Meri Jaan, aap ki muskurahat saara saal yunhi khilti rahe.',['Aww, shukriya']],
+['🎯','Jaanu, naye saal mein aap ka sab se bara khwab kya hai?',['Kamyabi','Sukoon aur khushi']],
+['🤲','Sweetie, Allah aap ka har khwab poora kare aur har mushkil aasan kare.',['Ameen']],
+['🎆','My Love, aakhri tohfa tayyar hai.',['Dikhaiye']],
+['🥳','Happy New Year 2027, Hareem!',[]]
+],C=['#0b1440','#2b0b4a','#06343b','#4a0b2e'],i=0;
+function $(x){return document.getElementById(x)}
+function fl(){var s=document.createElement('span');s.className='f';s.textContent=['🎆','✨','🎉','🎈','🌟','🎊'][Math.random()*6|0];s.style.left=Math.random()*92+'%';s.style.fontSize=1+Math.random()*1.5+'rem';document.body.appendChild(s);setTimeout(function(){s.remove()},6000)}
+function show(){
+ var a=S[i];document.body.style.background=C[i%4];$('e').textContent=a[0];
+ $('q').textContent='';a[1].split(' ').forEach(function(w,n){var x=document.createElement('span');x.className='w';x.textContent=w;x.style.animationDelay=n*.12+'s';$('q').append(x,' ')});
+ $('o').textContent='';a[2].forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){i++;show()};$('o').appendChild(b)});
+ if(i==S.length-1){for(var k=0;k<50;k++)setTimeout(fl,k*60);var p=document.createElement('p');p.textContent='Naya saal aap ko sehat, khushi aur kamyabi de. ✨';$('o').appendChild(p);var l=document.createElement('button');l.textContent='Aik aur baat ❤️';l.onclick=love;$('o').appendChild(l)}
+}
+function love(){document.body.style.background='#4a0719';$('e').textContent='💖';$('o').textContent='';$('q').innerHTML='';'I love you, Hareem'.split(' ').forEach(function(w,n){var x=document.createElement('span');x.className='w big';x.textContent=w;x.style.animationDelay=n*.4+'s';$('q').append(x,' ')});for(var k=0;k<60;k++)setTimeout(function(){fl();var f=document.body.lastChild;f.textContent=['💖','❤️','🌹','💕'][Math.random()*4|0]},k*80)}
+show();setInterval(fl,600);
+</script>
+</body>
+</html>
